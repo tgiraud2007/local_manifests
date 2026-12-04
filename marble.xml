@@ -44,4 +44,8 @@
   <!-- Power HAL fork (uclamp ADPF, IFlingBoost extension, SupportInfo/EXPENSIVE_RENDERING fixes) -->
   <remove-project path="vendor/qcom/opensource/power" />
   <project name="android_vendor_qcom_opensource_power" path="vendor/qcom/opensource/power" remote="marble" />
+
+  <!-- Thermal HAL fork (SM7475 ukee SKIN sensor mapping on quiet_therm) -->
+  <remove-project path="hardware/qcom-caf/thermal" />
+  <project name="android_hardware_qcom_thermal" path="hardware/qcom-caf/thermal" remote="marble" />
 </manifest>
