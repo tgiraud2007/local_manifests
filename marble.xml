@@ -48,4 +48,12 @@
   <!-- Thermal HAL fork (SM7475 ukee SKIN sensor mapping on quiet_therm) -->
   <remove-project path="hardware/qcom-caf/thermal" />
   <project name="android_hardware_qcom_thermal" path="hardware/qcom-caf/thermal" remote="marble" />
+
+  <!-- PixelOS forks (ambient wallpaper on short AOD pulses + Updater changelog/streaming fix) -->
+  <remove-project path="frameworks/base" />
+  <project name="android_frameworks_base" path="frameworks/base" remote="marble" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project path="packages/apps/Settings" />
+  <project name="android_packages_apps_Settings" path="packages/apps/Settings" remote="marble" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <remove-project path="packages/apps/Updater" />
+  <project name="android_packages_apps_Updater" path="packages/apps/Updater" remote="marble" />
 </manifest>
