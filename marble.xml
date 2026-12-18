@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote name="marble" fetch="https://github.com/tgiraud2007" revision="seventeen" />
-  <remote name="los" fetch="https://github.com/LineageOS" />
+  <remote name="marble" fetch="https://github.com/tgiraud2007" revision="seventeen-qpr2" />
   <remote name="evo" fetch="https://github.com/Evolution-X-Devices" />
 
   <!-- Kernel 6.6 (KERNEL.PLATFORM.4.0.r1) -->
@@ -14,16 +13,16 @@
   <!-- Device trees -->
   <project name="android_device_xiaomi_marble" path="device/xiaomi/marble" remote="marble" />
   <project name="android_device_xiaomi_sm8450-common" path="device/xiaomi/sm8450-common" remote="marble" />
-  <project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="los" revision="lineage-24.0" />
+  <project name="PixelOS-AOSP/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" />
 
   <!-- Vendor blobs -->
   <project name="proprietary_vendor_xiaomi_sm8450-common" path="vendor/xiaomi/sm8450-common" remote="marble" clone-depth="1" />
   <project name="proprietary_vendor_xiaomi_marble" path="vendor/xiaomi/marble" remote="marble" clone-depth="1" />
 
   <!-- MIUI Camera from Evolution X, pinned -->
-  <!-- Fork of Evolution-X hardware_dolby (cnb-aidl caee5b2) with the Sony pdx256 Dolby stack (private: proprietary blobs) -->
+  <!-- Fork of Evolution-X hardware_dolby (cnb-aidl) with the Sony pdx256 Dolby stack -->
   <project name="hardware_dolby" path="hardware/dolby" remote="marble" />
-  <project name="device_xiaomi_miuicamera-marble" path="device/xiaomi/miuicamera-marble" remote="evo" revision="0b22ae7c40b34a0b2c235ff5bdbcdeb0f92ad510" upstream="cnb" />
+  <project name="device_xiaomi_miuicamera-marble" path="device/xiaomi/miuicamera-marble" remote="evo" revision="e759b73cab2b4b70c801516260652fe395f329ab" upstream="cnb" />
   <project name="vendor_xiaomi_miuicamera-marble" path="vendor/xiaomi/miuicamera-marble" remote="evo" revision="469a54819e0d54ffecaf693f4dbcf8a07dfa8838" upstream="cnb" clone-depth="1" />
 
   <!-- PixelOS DolbyAtmos app clashes with the Evo hardware/dolby app (same preinstalled-packages-platform-dolby.xml) -->
@@ -45,19 +44,13 @@
   <remove-project path="vendor/qcom/opensource/power" />
   <project name="android_vendor_qcom_opensource_power" path="vendor/qcom/opensource/power" remote="marble" />
 
-  <!-- Vibrator HAL fork (restore CAP_COMPOSE_EFFECTS & primitive auto-detection with USE_EFFECT_STREAM) -->
-  <remove-project path="vendor/qcom/opensource/vibrator" />
-  <project name="android_vendor_qcom_opensource_vibrator" path="vendor/qcom/opensource/vibrator" remote="marble" />
-
   <!-- Thermal HAL fork (SM7475 ukee SKIN sensor mapping on quiet_therm) -->
   <remove-project path="hardware/qcom-caf/thermal" />
   <project name="android_hardware_qcom_thermal" path="hardware/qcom-caf/thermal" remote="marble" />
 
-  <!-- PixelOS forks (ambient wallpaper on short AOD pulses, Updater changelog/streaming fix, Dual-SIM shutdown fix) -->
+  <!-- PixelOS forks (ambient wallpaper on short AOD pulses, Updater online-state/notification fix) -->
   <remove-project path="frameworks/base" />
   <project name="android_frameworks_base" path="frameworks/base" remote="marble" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
-  <remove-project path="frameworks/opt/telephony" />
-  <project name="android_frameworks_opt_telephony" path="frameworks/opt/telephony" remote="marble" groups="pdk,sysui-studio" />
   <remove-project path="packages/apps/Settings" />
   <project name="android_packages_apps_Settings" path="packages/apps/Settings" remote="marble" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
   <remove-project path="packages/apps/Updater" />
