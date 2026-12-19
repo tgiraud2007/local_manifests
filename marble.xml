@@ -13,7 +13,7 @@
   <!-- Device trees -->
   <project name="android_device_xiaomi_marble" path="device/xiaomi/marble" remote="marble" />
   <project name="android_device_xiaomi_sm8450-common" path="device/xiaomi/sm8450-common" remote="marble" />
-  <project name="PixelOS-AOSP/android_hardware_xiaomi" path="hardware/xiaomi" remote="github" />
+  <project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="marble" />
 
   <!-- Vendor blobs -->
   <project name="proprietary_vendor_xiaomi_sm8450-common" path="vendor/xiaomi/sm8450-common" remote="marble" clone-depth="1" />
